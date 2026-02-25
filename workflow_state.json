@@ -1,0 +1,34 @@
+{
+  "agents": [
+    {
+      "agent_id": "699f28b5daac44c8cf7912a2",
+      "name": "Calendar Scheduling Agent",
+      "node_id": "calendar_agent",
+      "description": "Conversational agent that checks Google Calendar availability, finds free slots based on user preferences, resolves conflicts, and creates/deletes calendar events on the user's behalf",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "action_names": [
+            "GOOGLECALENDAR_LIST_CALENDARS",
+            "GOOGLECALENDAR_FIND_FREE_SLOTS",
+            "GOOGLECALENDAR_FIND_EVENT",
+            "GOOGLECALENDAR_CREATE_EVENT",
+            "GOOGLECALENDAR_DELETE_EVENT",
+            "GOOGLECALENDAR_LIST_EVENTS"
+          ],
+          "persist_auth": true
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ],
+  "schedules": [],
+  "knowledge_bases": []
+}

@@ -1,0 +1,76 @@
+{
+  "agent_name": "Calendar Scheduling Agent",
+  "agent_id": "699f28b5daac44c8cf7912a2",
+  "description": "Conversational agent that checks Google Calendar availability, finds free slots based on user preferences, resolves conflicts, and creates/deletes calendar events on the user's behalf",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "message": "string",
+    "action_type": "string",
+    "events": [
+      {
+        "title": "string",
+        "start_time": "string",
+        "end_time": "string",
+        "attendees": [
+          "string"
+        ],
+        "status": "string",
+        "meet_link": "string"
+      }
+    ],
+    "available_slots": [
+      {
+        "start_time": "string",
+        "end_time": "string",
+        "duration_minutes": "number"
+      }
+    ],
+    "booking_details": {
+      "title": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "attendees": [
+        "string"
+      ],
+      "meet_link": "string",
+      "status": "string"
+    },
+    "requires_confirmation": "boolean"
+  },
+  "example_response": {
+    "message": "The main response message to the user",
+    "action_type": "The type of action performed",
+    "events": [
+      {
+        "title": "sample string",
+        "start_time": "sample string",
+        "end_time": "sample string",
+        "attendees": [
+          "sample string"
+        ],
+        "status": "sample string",
+        "meet_link": "sample string"
+      }
+    ],
+    "available_slots": [
+      {
+        "start_time": "sample string",
+        "end_time": "sample string",
+        "duration_minutes": 0
+      }
+    ],
+    "booking_details": {
+      "title": "sample string",
+      "start_time": "sample string",
+      "end_time": "sample string",
+      "attendees": [
+        "sample string"
+      ],
+      "meet_link": "sample string",
+      "status": "sample string"
+    },
+    "requires_confirmation": false
+  }
+}

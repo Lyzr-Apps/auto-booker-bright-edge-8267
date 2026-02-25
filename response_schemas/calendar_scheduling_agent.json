@@ -1,0 +1,116 @@
+{
+  "agent_name": "Calendar Scheduling Agent",
+  "agent_id": "699f28b5daac44c8cf7912a2",
+  "description": "Conversational agent that checks Google Calendar availability, finds free slots based on user preferences, resolves conflicts, and creates/deletes calendar events on the user's behalf",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "CalendarAgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "The main response message to the user"
+          },
+          "action_type": {
+            "type": "string",
+            "enum": ["availability_check", "booking_confirmation", "cancellation", "event_list", "calendar_list", "general", "error"],
+            "description": "The type of action performed"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "start_time": { "type": "string" },
+                "end_time": { "type": "string" },
+                "attendees": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "status": { "type": "string" },
+                "meet_link": { "type": "string" }
+              },
+              "required": ["title", "start_time", "end_time", "attendees", "status", "meet_link"],
+              "additionalProperties": false
+            },
+            "description": "List of events relevant to the response"
+          },
+          "available_slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_time": { "type": "string" },
+                "end_time": { "type": "string" },
+                "duration_minutes": { "type": "number" }
+              },
+              "required": ["start_time", "end_time", "duration_minutes"],
+              "additionalProperties": false
+            },
+            "description": "Available time slots for booking"
+          },
+          "booking_details": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "start_time": { "type": "string" },
+              "end_time": { "type": "string" },
+              "attendees": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "meet_link": { "type": "string" },
+              "status": { "type": "string" }
+            },
+            "required": ["title", "start_time", "end_time", "attendees", "meet_link", "status"],
+            "additionalProperties": false,
+            "description": "Details of a booked or cancelled meeting"
+          },
+          "requires_confirmation": {
+            "type": "boolean",
+            "description": "Whether the user needs to confirm before proceeding"
+          }
+        },
+        "required": ["message", "action_type", "events", "available_slots", "booking_details", "requires_confirmation"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "message": "string",
+    "action_type": "string",
+    "events": [
+      {
+        "title": "string",
+        "start_time": "string",
+        "end_time": "string",
+        "attendees": ["string"],
+        "status": "string",
+        "meet_link": "string"
+      }
+    ],
+    "available_slots": [
+      {
+        "start_time": "string",
+        "end_time": "string",
+        "duration_minutes": "number"
+      }
+    ],
+    "booking_details": {
+      "title": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "attendees": ["string"],
+      "meet_link": "string",
+      "status": "string"
+    },
+    "requires_confirmation": "boolean"
+  }
+}
